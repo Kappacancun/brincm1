@@ -2,306 +2,255 @@
 <html lang="es-MX">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Módulo 1: Marco Teórico y Funcional</title>
-  <meta name="description" content="Contenido interactivo para LMS - Módulo 1: Marco Teórico y Funcional." />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Módulo I: Marco Teórico y Funcional</title>
+  <meta name="description" content="Contenido interactivo para LMS (iframe) - Módulo I: Marco Teórico y Funcional." />
   <style>
     :root{
-      --bg:#0b1220;
-      --card:#0f1a33;
-      --text:#e9eefc;
-      --muted:#b9c4e6;
-      --accent:#7aa2ff;
-      --ok:#3ddc97;
-      --warn:#ffd166;
-      --shadow: 0 10px 30px rgba(0,0,0,.35);
-      --radius: 16px;
-      --max: 980px;
-      --focus: 0 0 0 3px rgba(122,162,255,.45);
+      --bg:#0b1220; --text:#e9eefc; --muted:#b9c4e6; --accent:#7aa2ff;
+      --ok:#3ddc97; --warn:#ffd166;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:16px; --max:980px; --focus:0 0 0 3px rgba(122,162,255,.45);
     }
     *{box-sizing:border-box}
     body{
-      margin:0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
-      background: radial-gradient(1100px 500px at 20% -10%, rgba(122,162,255,.25), transparent 60%),
-                  radial-gradient(900px 450px at 90% 10%, rgba(61,220,151,.18), transparent 55%),
-                  var(--bg);
-      color:var(--text);
-      line-height:1.45;
+      margin:0; color:var(--text); line-height:1.45;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:
+        radial-gradient(1100px 500px at 20% -10%, rgba(122,162,255,.25), transparent 60%),
+        radial-gradient(900px 450px at 90% 10%, rgba(61,220,151,.18), transparent 55%),
+        var(--bg);
     }
-    a{color:var(--accent)}
-    .wrap{max-width:var(--max); margin:0 auto; padding:22px 16px 40px;}
+    .wrap{max-width:var(--max); margin:0 auto; padding:20px 14px 34px;}
     .shell{
-      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
-      border: 1px solid rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.08);
       border-radius: calc(var(--radius) + 6px);
       box-shadow: var(--shadow);
       overflow:hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
     }
     header{
-      padding: 18px 18px 12px;
-      border-bottom: 1px solid rgba(255,255,255,.08);
+      padding:18px 16px 12px;
+      border-bottom:1px solid rgba(255,255,255,.08);
       background: linear-gradient(180deg, rgba(122,162,255,.14), rgba(255,255,255,.02));
     }
     .kicker{color:var(--muted); font-size:.95rem}
-    h1{margin:.25rem 0 0; font-size:1.45rem; letter-spacing:.2px}
+    h1{margin:.25rem 0 0; font-size:1.35rem}
+
     .bar{
-      display:flex; align-items:center; gap:10px;
-      padding: 10px 14px;
-      border-bottom: 1px solid rgba(255,255,255,.08);
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+      padding:10px 12px;
+      border-bottom:1px solid rgba(255,255,255,.08);
       background: rgba(0,0,0,.12);
-      flex-wrap:wrap;
     }
     .pill{
       display:inline-flex; align-items:center; gap:8px;
-      padding:8px 10px;
-      border-radius:999px;
+      padding:8px 10px; border-radius:999px;
       background: rgba(255,255,255,.06);
-      border: 1px solid rgba(255,255,255,.10);
-      color:var(--muted);
-      font-size:.92rem;
+      border:1px solid rgba(255,255,255,.10);
+      color:var(--muted); font-size:.92rem;
     }
     .progress{
-      flex:1 1 220px;
-      height:10px;
+      flex:1 1 220px; min-width:200px;
+      height:10px; border-radius:999px; overflow:hidden;
       background: rgba(255,255,255,.07);
-      border-radius:999px;
-      overflow:hidden;
       border:1px solid rgba(255,255,255,.10);
-      min-width:200px;
     }
     .progress > i{
-      display:block; height:100%;
-      width:0%;
+      display:block; height:100%; width:0%;
       background: linear-gradient(90deg, var(--accent), rgba(61,220,151,.9));
-      border-radius:999px;
-      transition: width .35s ease;
+      border-radius:999px; transition: width .35s ease;
     }
-    .navbtns{display:flex; gap:10px; margin-left:auto}
+    .nav{display:flex; gap:10px; margin-left:auto}
     button{
-      appearance:none;
+      appearance:none; cursor:pointer; font-weight:700;
+      color:var(--text);
+      border-radius:12px; padding:10px 12px;
       border:1px solid rgba(255,255,255,.12);
       background: rgba(255,255,255,.06);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 10px 12px;
-      cursor:pointer;
-      font-weight:700;
     }
     button:hover{background: rgba(255,255,255,.10)}
     button:focus{outline:none; box-shadow: var(--focus)}
     button[disabled]{opacity:.45; cursor:not-allowed}
-    .content{padding: 16px 16px 18px}
-    .screen{display:none; animation: fade .22s ease}
-    .screen.active{display:block}
-    @keyframes fade{from{opacity:.6; transform: translateY(2px)} to{opacity:1; transform:translateY(0)}}
 
-    .grid{display:grid; gap:14px}
-    @media (min-width: 860px){
-      .grid.cols2{grid-template-columns: 1fr 1fr}
-      .grid.cols3{grid-template-columns: 1fr 1fr 1fr}
+    .content{padding:14px 12px 16px}
+    .screen{display:none; animation:fade .22s ease}
+    .screen.active{display:block}
+    @keyframes fade{from{opacity:.6; transform:translateY(2px)}to{opacity:1; transform:translateY(0)}}
+
+    .grid{display:grid; gap:12px}
+    @media (min-width:860px){
+      .cols2{grid-template-columns:1fr 1fr}
+      .cols3{grid-template-columns:1fr 1fr 1fr}
     }
     .card{
-      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
       border:1px solid rgba(255,255,255,.10);
       border-radius: var(--radius);
-      padding: 14px 14px;
+      padding:12px 12px;
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
       box-shadow: 0 6px 18px rgba(0,0,0,.20);
     }
-    .card h2{margin:0 0 8px; font-size:1.12rem}
-    .card h3{margin:0 0 8px; font-size:1.02rem; color:var(--text)}
-    .muted{color:var(--muted)}
     .tag{
       display:inline-flex; align-items:center;
-      padding:4px 10px;
-      border-radius:999px;
+      padding:4px 10px; border-radius:999px;
       border:1px solid rgba(255,255,255,.14);
       background: rgba(255,255,255,.06);
-      color: var(--muted);
-      font-size:.86rem;
+      color:var(--muted); font-size:.86rem;
       margin-bottom:10px;
     }
-    .callout{
-      border-left: 4px solid var(--accent);
-      background: rgba(122,162,255,.10);
-      padding: 10px 12px;
-      border-radius: 12px;
-      margin-top: 10px;
-    }
+    .muted{color:var(--muted)}
     ul{margin:8px 0 0 18px}
     li{margin:6px 0}
+    .callout{
+      border-left:4px solid var(--accent);
+      background: rgba(122,162,255,.10);
+      padding:10px 12px;
+      border-radius:12px;
+      margin-top:10px;
+    }
     details{
       border:1px solid rgba(255,255,255,.10);
-      border-radius: 14px;
+      border-radius:14px;
       background: rgba(255,255,255,.04);
-      padding: 10px 12px;
+      padding:10px 12px;
     }
     details + details{margin-top:10px}
     summary{
-      cursor:pointer;
-      font-weight:800;
-      list-style:none;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:10px;
+      cursor:pointer; font-weight:800; list-style:none;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
     }
     summary::-webkit-details-marker{display:none}
-    .chev{opacity:.8}
-    details[open] .chev{transform: rotate(180deg)}
-    .checklist label{
+    .check label{
       display:flex; gap:10px; align-items:flex-start;
-      padding:10px 10px;
-      border-radius: 12px;
+      padding:10px; border-radius:12px;
       border:1px solid rgba(255,255,255,.10);
       background: rgba(0,0,0,.12);
-      margin:10px 0;
-      cursor:pointer;
+      margin:10px 0; cursor:pointer;
     }
-    .checklist input{margin-top:3px; accent-color: var(--accent)}
+    .check input{margin-top:3px; accent-color:var(--accent)}
     .small{font-size:.92rem}
-    .footer{
-      margin-top:14px;
-      color:var(--muted);
-      font-size:.9rem;
-      display:flex;
-      gap:10px;
-      flex-wrap:wrap;
-      align-items:center;
-      justify-content:space-between;
-    }
     .kbd{
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      font-size:.86rem;
-      padding:2px 8px;
-      border-radius:8px;
-      border:1px solid rgba(255,255,255,.14);
-      background: rgba(255,255,255,.06);
-      color: var(--muted);
+      font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+      font-size:.86rem; padding:2px 8px;
+      border-radius:8px; border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06); color:var(--muted);
+    }
+    .footer{
+      margin-top:12px; color:var(--muted); font-size:.9rem;
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;
     }
   </style>
 </head>
 
 <body>
   <div class="wrap">
-    <div class="shell" role="application" aria-label="Contenido interactivo del módulo">
+    <div class="shell" role="application" aria-label="Módulo I interactivo">
       <header>
-        <div class="kicker">Capacitación LMS • Contenido interactivo</div>
-        <h1>Módulo 1: Marco Teórico y Funcional</h1>
+        <div class="kicker">Capacitación • Contenido interactivo (para iframe)</div>
+        <h1>Módulo I: Marco Teórico y Funcional</h1>
       </header>
 
-      <div class="bar" aria-label="Navegación del módulo">
+      <div class="bar" aria-label="Navegación">
         <span class="pill" id="stepPill">Pantalla 1 de 5</span>
         <div class="progress" aria-hidden="true"><i id="prog"></i></div>
-        <div class="navbtns">
+        <div class="nav">
           <button id="prevBtn" type="button" aria-label="Anterior">← Anterior</button>
           <button id="nextBtn" type="button" aria-label="Siguiente">Siguiente →</button>
         </div>
       </div>
 
       <div class="content">
+        <!-- 1 -->
         <section class="screen active" aria-label="Inicio">
           <div class="card">
-            <span class="tag">Objetivo de esta sección</span>
-            <h2>¿Qué verás en este módulo?</h2>
-            <p class="muted">
-              Fundamentos y funciones de una brigada de emergencia: marco legal, misión, roles,
-              fases de actuación y conceptos clave para activar una respuesta inicial organizada.
+            <span class="tag">Objetivo</span>
+            <h2 style="margin:0 0 8px">¿Qué verás en este módulo?</h2>
+            <p class="muted" style="margin:0">
+              Fundamentos y funciones de una brigada: marco legal, misión, roles, fases de actuación y conceptos clave para activar una respuesta inicial organizada.
             </p>
             <div class="callout small">
-              <b>Sugerencia:</b> Navega con botones o teclado:
+              <b>Tip:</b> navega con botones o teclado:
               <span class="kbd">←</span> <span class="kbd">→</span>
             </div>
           </div>
         </section>
 
+        <!-- 2 -->
         <section class="screen" aria-label="Marco legal y roles">
           <div class="grid cols2">
             <div class="card">
               <span class="tag">Marco legal</span>
-              <h2>Marco Legal y Misión</h2>
-              <p>
-                La existencia de brigadas es un requisito legal (NOM-002-STPS) para garantizar una
-                respuesta inicial organizada.
-              </p>
+              <h2 style="margin:0 0 8px">Marco Legal y Misión</h2>
+              <p>La existencia de brigadas es un requisito legal (NOM-002-STPS) para garantizar una respuesta inicial organizada.</p>
               <p><b>Misión:</b> salvaguardar la vida y los bienes.</p>
             </div>
 
             <div class="card">
               <span class="tag">Organigrama</span>
-              <h2>Organigrama y Roles</h2>
-              <div class="grid">
-                <div class="card" style="background:rgba(0,0,0,.14)">
-                  <b>Jefe de Brigada</b>
-                  <div class="muted">Coordina acciones, toma decisiones tácticas y enlaza con servicios externos.</div>
-                </div>
-                <div class="card" style="background:rgba(0,0,0,.14)">
-                  <b>Brigadistas</b>
-                  <div class="muted">Ejecutan acciones de prevención, inspección y combate.</div>
-                </div>
-              </div>
+              <h2 style="margin:0 0 8px">Organigrama y Roles</h2>
+              <ul>
+                <li><b>Jefe de Brigada:</b> coordina acciones, toma decisiones tácticas y enlaza con servicios externos.</li>
+                <li><b>Brigadistas:</b> ejecutan acciones de prevención, inspección y combate.</li>
+              </ul>
             </div>
           </div>
         </section>
 
-        <section class="screen" aria-label="Qué es una brigada">
+        <!-- 3 -->
+        <section class="screen" aria-label="Fases de actuación">
           <div class="card">
             <span class="tag">¿Qué es una Brigada?</span>
-            <h2>Fases de actuación</h2>
+            <h2 style="margin:0 0 8px">Fases de actuación</h2>
             <div class="grid cols3" style="margin-top:12px">
               <div class="card" style="background:rgba(122,162,255,.10)">
-                <h3>Antes (Prevención)</h3>
+                <h3 style="margin:0 0 6px">Antes (Prevención)</h3>
                 <ul>
                   <li>Inspeccionar equipos (extintores, hidrantes).</li>
                   <li>Revisar rutas de evacuación.</li>
                   <li>Detectar condiciones de riesgo.</li>
                 </ul>
               </div>
-
               <div class="card" style="background:rgba(255,209,102,.10)">
-                <h3>Durante (Respuesta)</h3>
+                <h3 style="margin:0 0 6px">Durante (Respuesta)</h3>
                 <ul>
                   <li>Activar la alarma.</li>
                   <li>Ejecutar el Plan de Respuesta.</li>
-                  <li>Combatir el conato de incendio (si es seguro).</li>
+                  <li>Combatir el conato de incendio.</li>
                   <li>Evacuar al personal.</li>
                 </ul>
               </div>
-
               <div class="card" style="background:rgba(61,220,151,.10)">
-                <h3>Después (Revisión)</h3>
+                <h3 style="margin:0 0 6px">Después (Revisión)</h3>
                 <ul>
-                  <li>Apoyar evaluación de daños.</li>
+                  <li>Evaluación de daños.</li>
                   <li>Reponer equipos.</li>
-                  <li>Participar en investigación del incidente.</li>
+                  <li>Investigar el incidente.</li>
                 </ul>
               </div>
             </div>
           </div>
         </section>
 
-        <section class="screen" aria-label="Conceptos clave">
+        <!-- 4 -->
+        <section class="screen" aria-label="Funciones específicas">
           <div class="grid cols2">
             <div class="card">
-              <span class="tag">Funciones específicas</span>
-              <h2>Alerta • Alarma • Notificación</h2>
-
+              <span class="tag">Conceptos</span>
+              <h2 style="margin:0 0 8px">Alerta • Alarma • Notificación</h2>
               <details>
-                <summary>Alerta <span class="chev">▾</span></summary>
+                <summary>Alerta <span>▾</span></summary>
                 <div class="muted" style="margin-top:8px">
                   Detección inicial del incidente. Puede ser automática (detector) o humana (aviso).
                 </div>
               </details>
-
               <details>
-                <summary>Alarma <span class="chev">▾</span></summary>
+                <summary>Alarma <span>▾</span></summary>
                 <div class="muted" style="margin-top:8px">
-                  Señal codificada (sirena, luz, altavoz) que indica a todos que una emergencia está en progreso.
+                  Señal codificada (sirena, luz, altavoz) que indica a TODOS que una emergencia está en progreso.
                 </div>
               </details>
-
               <details>
-                <summary>Notificación <span class="chev">▾</span></summary>
+                <summary>Notificación <span>▾</span></summary>
                 <div class="muted" style="margin-top:8px">
                   Acto de informar a la brigada y a los servicios de emergencia externos (911).
                 </div>
@@ -310,78 +259,49 @@
 
             <div class="card">
               <span class="tag">PRE</span>
-              <h2>Plan de Respuesta a Emergencias (PRE)</h2>
+              <h2 style="margin:0 0 8px">Plan de Respuesta a Emergencias (PRE)</h2>
               <p class="muted">
-                Es la guía operativa para actuar durante una emergencia: define responsabilidades,
-                comunicación, evacuación y coordinación con servicios externos.
+                Guía operativa para actuar: responsabilidades, comunicación, evacuación y coordinación con servicios externos.
               </p>
-
               <div class="callout small">
-                <b>Idea didáctica:</b> usa acordeones como “microcontenidos” y remata con la checklist 911.
+                <b>Dinámica:</b> revisa los acordeones y pasa a la checklist 911.
               </div>
             </div>
           </div>
         </section>
 
-        <section class="screen" aria-label="Evacuación y activación 911">
+        <!-- 5 -->
+        <section class="screen" aria-label="Evacuación y 911">
           <div class="grid cols2">
             <div class="card">
               <span class="tag">Evacuación</span>
-              <h2>Evacuación y Punto de Reunión</h2>
-              <p><b>Evacuación:</b> acción coordinada de mover al personal de la zona de riesgo a una zona segura.</p>
-              <p><b>Punto de Reunión:</b> lugar predeterminado, seguro y fuera del edificio, donde se pasa lista para asegurar que nadie falte.</p>
-              <p class="muted">
-                Facilita la salida y combate el fuego solo si es seguro para proteger la ruta de salida.
-              </p>
+              <h2 style="margin:0 0 8px">Evacuación y Punto de Reunión</h2>
+              <p><b>Evacuación:</b> mover al personal de la zona de riesgo a una zona segura.</p>
+              <p><b>Punto de Reunión:</b> lugar predeterminado, seguro y fuera del edificio para pasar lista.</p>
+              <p class="muted">Facilita la salida, combatiendo el fuego solo si es seguro para proteger la ruta.</p>
             </div>
 
             <div class="card">
               <span class="tag">Activación 911</span>
-              <h2>Checklist: qué decir</h2>
-
-              <div class="checklist" aria-label="Checklist 911">
-                <label>
-                  <input type="checkbox" />
-                  <span>
-                    <b>Ubicación precisa</b><br/>
-                    <span class="muted small">Dirección, referencias, piso y área.</span>
-                  </span>
-                </label>
-
-                <label>
-                  <input type="checkbox" />
-                  <span>
-                    <b>Tipo de emergencia</b><br/>
-                    <span class="muted small">Fuego, humo, explosión, etc.</span>
-                  </span>
-                </label>
-
-                <label>
-                  <input type="checkbox" />
-                  <span>
-                    <b>Afectados</b><br/>
-                    <span class="muted small">Heridos, atrapados, evacuados.</span>
-                  </span>
-                </label>
-
-                <label>
-                  <input type="checkbox" />
-                  <span>
-                    <b>Peligros</b><br/>
-                    <span class="muted small">Gas, químicos, electricidad, tanques.</span>
-                  </span>
-                </label>
-
-                <div class="callout small" style="border-left-color: var(--warn); background: rgba(255,209,102,.10)">
-                  <b>¡No cuelgue!</b> Siga las instrucciones del operador.
-                </div>
+              <h2 style="margin:0 0 8px">Qué decir (información crítica)</h2>
+              <p class="muted small" style="margin-top:0">
+                Llama inmediatamente después de confirmar la emergencia (no esperes a que “crezca”).
+              </p>
+              <div class="check" aria-label="Checklist 911">
+                <label><input type="checkbox" /><span><b>Ubicación precisa</b><br><span class="muted small">Dirección, referencias, piso y área.</span></span></label>
+                <label><input type="checkbox" /><span><b>Tipo de emergencia</b><br><span class="muted small">Fuego declarado / humo denso / etc.</span></span></label>
+                <label><input type="checkbox" /><span><b>Afectados</b><br><span class="muted small">Heridos / atrapados.</span></span></label>
+                <label><input type="checkbox" /><span><b>Peligros</b><br><span class="muted small">Tanques de gas / subestación eléctrica / químicos.</span></span></label>
+              </div>
+              <div class="callout small" style="border-left-color:var(--warn); background:rgba(255,209,102,.10)">
+                <b>¡No cuelgues!</b> Sigue las instrucciones del operador.
               </div>
             </div>
           </div>
 
           <div class="footer">
-            <span>Tip: pide al alumno completar la checklist antes de “Finalizar”.</span>
-            <span class="pill">Fin del módulo</span>
+            <span>Fin del módulo • Checklist como evidencia</span>
+            <span class="pill">Módulo completado</span>
           </div>
         </section>
       </div>
@@ -395,7 +315,6 @@
       const prog = document.getElementById('prog');
       const prevBtn = document.getElementById('prevBtn');
       const nextBtn = document.getElementById('nextBtn');
-
       let idx = 0;
 
       function render(){
@@ -406,18 +325,15 @@
         prevBtn.disabled = idx===0;
         nextBtn.disabled = idx===total-1;
       }
-
       function next(){ if(idx < screens.length-1){ idx++; render(); } }
       function prev(){ if(idx > 0){ idx--; render(); } }
 
       prevBtn.addEventListener('click', prev);
       nextBtn.addEventListener('click', next);
-
       document.addEventListener('keydown', (e)=>{
         if(e.key === 'ArrowRight') next();
         if(e.key === 'ArrowLeft') prev();
       });
-
       render();
     })();
   </script>
